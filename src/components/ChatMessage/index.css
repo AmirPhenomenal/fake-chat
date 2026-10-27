@@ -1,36 +1,138 @@
 .message {
-  white-space: pre-line;
-  box-sizing: border-box;
-  padding: 0.5rem 1rem;
-  margin: 1rem;
-  background: rgb(46, 45, 45);
-  border-radius: 1.125rem 1.125rem 1.125rem 1.125rem;
-  min-height: 2.25rem;
+  position: relative;
+  display: flow-root;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: 0.75vh 1.1vh 0.9vh;
+  margin: 0.35vh 2vh;
+  border-radius: 1vh;
   width: fit-content;
-  max-width: 66%;
-  color: white;
-  animation: fadeIn 0.2s ease-in-out;
+  max-width: 78%;
+  color: var(--wa-text);
+  font-size: 2vh;
+  line-height: 1.35;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
   user-select: none;
+  cursor: pointer;
+  animation: bubbleIn 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2);
 }
-@keyframes fadeIn {
+
+.message.first {
+  margin-top: 1.2vh;
+}
+
+@keyframes bubbleIn {
   from {
     opacity: 0;
-    transform: translateY(2vh);
+    transform: translateY(2vh) scale(0.96);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
 }
+
 .ml {
-  border-radius: 0 1.125rem 1.125rem 1.125rem;
-  background: rgb(46, 45, 45);
+  background: var(--wa-in);
+  transform-origin: left bottom;
 }
+
 .mr {
-  border-radius: 1.125rem 0 1.125rem 1.125rem;
-  margin: 1rem 1rem 1rem auto;
-  background: rgb(45, 78, 31);
+  background: var(--wa-out);
+  margin-left: auto;
+  transform-origin: right bottom;
 }
-textarea {
-  resize: none;
+
+/* Bubble tail on the first message of each group, like WhatsApp. */
+.ml.first {
+  border-top-left-radius: 0;
+}
+.mr.first {
+  border-top-right-radius: 0;
+}
+.message.first::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 1vh;
+  height: 1.3vh;
+}
+.ml.first::before {
+  left: -0.95vh;
+  background: var(--wa-in);
+  clip-path: polygon(0 0, 100% 0, 100% 100%);
+}
+.mr.first::before {
+  right: -0.95vh;
+  background: var(--wa-out);
+  clip-path: polygon(0 0, 100% 0, 0 100%);
+}
+
+.meta {
+  float: right;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4vh;
+  margin: 0.9vh 0 -0.5vh 1.2vh;
+  font-size: 1.35vh;
+  line-height: 1;
+  color: rgba(233, 237, 239, 0.6);
+  white-space: nowrap;
+}
+
+.ticks {
+  width: 1.8vh;
+  height: 1.25vh;
+  color: var(--wa-tick);
+}
+
+/* ---------- Image messages ---------- */
+
+.imageMsg {
+  padding: 0.4vh;
+  width: 68%;
+  max-width: 34vh;
+}
+
+.photo {
+  position: relative;
+  width: 100%;
+  border-radius: 0.8vh;
+  overflow: hidden;
+  background: rgba(0, 0, 0, 0.25);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-user-drag: none;
+}
+
+/* Time + ticks sit on the photo with a soft shadow, like WhatsApp. */
+.photoMeta {
+  position: absolute;
+  inset: auto 0 0 0;
+  height: 4.5vh;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0 1vh 0.8vh;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.45), transparent);
+}
+
+.photoMeta .meta {
+  float: none;
+  margin: 0;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.photoMeta .ticks {
+  color: var(--wa-tick);
+}
+
+.caption {
+  display: flow-root;
+  padding: 0.6vh 0.7vh 0.4vh;
 }

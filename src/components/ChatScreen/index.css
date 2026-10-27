@@ -1,68 +1,252 @@
 .chatScreen {
-  background-image: url("../../images/whatsappLight.jpg");
+  /* Doodle wallpaper blended onto WhatsApp's dark background. */
+  background-color: var(--wa-bg);
+  background-image: linear-gradient(rgba(11, 20, 26, 0.45), rgba(11, 20, 26, 0.45)),
+    url("../../images/whatsappLight.jpg");
   background-size: cover;
-
-  height: 89vh;
+  background-blend-mode: normal, screen;
+  position: relative;
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: end;
 }
-.chatMessages {
-  height: 100%;
 
-  overflow: scroll;
-}
-.chatBar {
-  display: flex;
-  flex-direction: row;
-  margin-bottom: 1vh;
-}
-.chatInput {
-  background-color: #242426;
-  border: 0.25vh solid #000;
-  border-radius: 4vh;
-  margin-left: 1vh;
-  margin-right: 1vh;
-
-  height: 5vh;
-  width: 100%;
-  display: flex;
-  justify-content: start;
-  align-items: center;
-}
-.emojiIcon {
-  filter: brightness(0) invert(1);
-  height: 70%;
-  margin-left: 1vh;
+.dropOverlay {
+  position: absolute;
+  inset: 1.4vh;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--wa-green);
+  border-radius: 2vh;
+  background: rgba(11, 20, 26, 0.8);
+  color: var(--wa-text);
+  font-size: 2.2vh;
+  pointer-events: none;
+  animation: bubbleIn 0.2s ease-out;
 }
 
-.chatBox {
-  width: 100%;
-  height: 3vh;
-  margin-right: 1vh;
-  margin-left: 1vh;
-  margin-top: 0.5vh;
-  margin-bottom: 0.5vh;
-  background-color: transparent;
+.barBtn {
+  background: none;
   border: 0;
-  color: white;
-  font-size: 1rem;
-}
-.chatBox:focus {
-  outline: none;
-}
-.sendBtn {
+  padding: 0;
+  cursor: pointer;
   display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: green;
-  height: 5vh;
-  width: 5vh;
   border-radius: 50%;
 }
 
+.barBtn:hover .barIcon {
+  color: var(--wa-text);
+}
+
+.chatMessages {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: none; /* WhatsApp shows no scrollbar */
+}
+
+.chatMessages::-webkit-scrollbar {
+  display: none;
+}
+
+.chatInner {
+  padding: 0.8vh 0 1vh;
+}
+
+/* While a video renders, animations are driven frame by frame from JS. */
+.recording .chatMessages {
+  overflow: hidden;
+}
+
+.recording .message {
+  animation: none !important;
+}
+
+.emptyHint {
+  margin: 30vh auto 0;
+  width: fit-content;
+  max-width: 80%;
+  padding: 1vh 1.6vh;
+  border-radius: 1vh;
+  background: rgba(24, 34, 40, 0.92);
+  color: #ffd279;
+  text-align: center;
+  font-size: 1.6vh;
+  line-height: 1.5;
+  animation: bubbleIn 0.4s ease-out;
+}
+
+.emptyHint kbd {
+  font-family: inherit;
+  padding: 0 0.5vh;
+  border-radius: 0.4vh;
+  border: 1px solid rgba(255, 210, 121, 0.5);
+}
+
+.chatBar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.8vh;
+  padding: 0 0.8vh 1vh;
+}
+
+.dayChip {
+  width: fit-content;
+  margin: 0.6vh auto 0.8vh;
+  padding: 0.5vh 1.2vh;
+  border-radius: 0.8vh;
+  background: var(--wa-chip);
+  color: var(--wa-muted);
+  font-size: 1.5vh;
+  box-shadow: 0 1px 0.5px rgba(11, 20, 26, 0.13);
+}
+
+.chatInput {
+  background-color: var(--wa-input);
+  border-radius: 3vh;
+  min-height: 5.8vh;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 0 0.6vh;
+}
+
+.barIcon {
+  width: 3vh;
+  height: 3vh;
+  flex-shrink: 0;
+  color: var(--wa-muted);
+  margin: 0 0.7vh 1.4vh;
+}
+
+.attachIcon {
+  transform: rotate(-45deg);
+}
+
+.chatBox {
+  flex: 1;
+  min-width: 0;
+  padding: 1.6vh 0;
+  margin: 0 0.6vh;
+  background-color: transparent;
+  border: 0;
+  color: var(--wa-text);
+  font-size: 2.05vh;
+  line-height: 1.3;
+  resize: none;
+  overflow-y: auto;
+}
+
+.chatBox::placeholder {
+  color: var(--wa-muted);
+}
+
+.chatBox:focus {
+  outline: none;
+}
+
+.sendBtn {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  background-color: var(--wa-green);
+  color: var(--wa-on-green);
+  border: 0;
+  padding: 0;
+  height: 5.8vh;
+  width: 5.8vh;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: transform 0.15s, filter 0.2s;
+}
+
+.sendBtn:hover {
+  filter: brightness(1.08);
+}
+
+.sendBtn:active {
+  transform: scale(0.9);
+}
+
+.sendIcon,
+.micIcon {
+  width: 2.8vh;
+  height: 2.8vh;
+  display: block;
+  animation: iconSwap 0.18s ease-out;
+}
+
+/* The send arrow's visual weight sits left of its box; nudge it to look centered. */
 .sendIcon {
-  height: 2.7vh;
-  width: 2.7vh;
-  filter: brightness(0) invert(1);
+  transform: translateX(0.2vh);
+}
+
+@keyframes iconSwap {
+  from {
+    opacity: 0;
+    transform: scale(0.6) rotate(-30deg);
+  }
+}
+
+/* "You / Them" switch. Hidden in exports via .no-export. */
+.senderToggle {
+  position: relative;
+  flex-shrink: 0;
+  height: 5.8vh;
+  width: 7.4vh;
+  border: 0;
+  border-radius: 3vh;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 1.5vh;
+  font-weight: 500;
+  color: #fff;
+  transition: background-color 0.25s;
+}
+
+.senderToggle.self {
+  background-color: var(--wa-out);
+}
+
+.senderToggle.other {
+  background-color: #3b4a54;
+}
+
+.senderKnob {
+  position: absolute;
+  top: 50%;
+  width: 1.4vh;
+  height: 1.4vh;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(-50%);
+  transition: left 0.25s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+
+.senderToggle.self .senderKnob {
+  left: calc(100% - 2.2vh);
+}
+
+.senderToggle.other .senderKnob {
+  left: 0.8vh;
+}
+
+.senderLabel {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.senderToggle.self .senderLabel {
+  left: 1.2vh;
+}
+
+.senderToggle.other .senderLabel {
+  right: 1vh;
 }
