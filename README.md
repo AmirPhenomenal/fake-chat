@@ -77,7 +77,7 @@ The app is a static site (no server, no database). Everything, including video e
 It is hosted on **GitHub Pages** and deployed by [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml):
 
 1. Every push to `main` (or a manual run from the **Actions** tab) starts the workflow.
-2. It installs dependencies with `npm ci` on Node 22 and runs `npm run build`.
+2. It installs dependencies with `npm ci` on Node 24 and runs `npm run build`.
 3. The `build/` folder is uploaded and published to GitHub Pages.
 
 The build uses relative paths (`base: "./"` in [`vite.config.js`](vite.config.js)), so it works at any URL or sub-folder without changes.
